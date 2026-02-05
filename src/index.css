@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  --color-primary: #10B981;       /* emerald */
+  --color-primary-dull: #059669;
+}
+:root {
+  /* Backgrounds */
+  --color-bg: #effdee;         /* very light green background */
+  --color-card: #ffffff;        /* cards */
+  --color-bar: #32cd32;
+
+  /* Primary green (main brand color) */
+  --color-primary: #2e7d32;     /* deep green */
+  --color-primary-light: #e6f4ea;
+
+  /* Accent / highlight */
+  --color-accent: #66bb6a;      /* soft green */
+
+  /* Text */
+  --color-text-primary: #1b4332;
+  --color-text-muted: #6b7280;
+
+  /* Borders */
+  --color-border: #cde9d6;
+}
+/* Hide scrollbar but keep scrolling */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE & Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+body {
+  font-family: "Noto Sans Khmer", system-ui, sans-serif;
+}
