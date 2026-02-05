@@ -4,7 +4,7 @@ const initialState = {
   errorMessage: null,
 };
 
-export const productReducer = (state = initialState, action) => {
+export const ProductReducer = (state = initialState, action) => {
   switch (action.type) {
 
     case "FETCH_PRODUCTS_REQUEST":

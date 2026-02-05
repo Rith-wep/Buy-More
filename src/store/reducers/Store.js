@@ -1,6 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { cartReducer } from "./cartReducer";
-import { productReducer } from "./productReducer";
+import { ProductReducer } from "./ProductReducer";
 import { authReducer } from "./authReducer";
 
 /* ================= CART FROM STORAGE ================= */
@@ -30,7 +30,7 @@ const preloadedState = {
 /* ================= STORE ================= */
 export const store = configureStore({
   reducer: {
-    products: productReducer,
+    products: ProductReducer,
     carts: cartReducer,
     auth: authReducer,
   },
