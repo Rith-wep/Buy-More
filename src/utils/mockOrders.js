@@ -1,0 +1,42 @@
+export const mockOrders = [
+  {
+    id: 1,
+    orderId: "ORD-1001",
+    customer: "Jon Snow",
+    status: "Delivered",
+    amount: 2500,
+    date: "2024-01-12",
+  },
+  {
+    id: 2,
+    orderId: "ORD-1002",
+    customer: "Arya Stark",
+    status: "Pending",
+    amount: 1800,
+    date: "2024-01-14",
+  },
+  {
+    id: 3,
+    orderId: "ORD-1003",
+    customer: "Daenerys",
+    status: "Cancelled",
+    amount: 3200,
+    date: "2024-01-15",
+  },
+  {
+    id: 4,
+    orderId: "ORD-1004",
+    customer: "Tyrion Lannister",
+    status: "Pending",
+    amount: 2100,
+    date: "2024-01-16",
+  },
+  {
+    id: 5,
+    orderId: "ORD-1005",
+    customer: "Sansa Stark",
+    status: "Delivered",
+    amount: 2700,
+    date: "2024-01-18",
+  },
+];

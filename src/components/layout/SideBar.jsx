@@ -21,7 +21,7 @@ const SideBar = ({ onClose }) => {
             <NavLink
               key={item.name}
               to={item.path}
-              end={item.path === "/admin"}   // ⭐ FIX HERE
+              end={item.path === "/admin"}  
               onClick={onClose}
               className={({ isActive }) =>
                 `

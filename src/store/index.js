@@ -19,5 +19,5 @@ export const addToCart = (data, qty, toast) => (dispatch, getState) => {
     localStorage.setItem("cartItem", JSON.stringify(getState().cart.cart));
     
   }
-  // if in stock, add to cart or update quantity
+  
 };

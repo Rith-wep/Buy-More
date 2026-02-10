@@ -1,31 +1,22 @@
 import React from "react";
 import { DataGrid } from "@mui/x-data-grid";
+import { FaEdit } from "react-icons/fa";
 
-const OrderTable = () => {
+const OrderTable = ({
+  orders,
+  page,
+  pageSize,
+  onPaginationChange,
+  onEdit,
+}) => {
   const columns = [
-    {
-      field: "orderId",
-      headerName: "Order ID",
-      minWidth: 150,
-      flex: 1,
-      headerAlign: "center",
-      align: "center",
-      headerClassName: "font-semibold text-slate-800",
-    },
-    {
-      field: "customer",
-      headerName: "Customer",
-      minWidth: 180,
-      flex: 1,
-      headerClassName: "font-semibold text-slate-800",
-    },
+    { field: "orderId", headerName: "Order ID", minWidth: 130, flex: 1 },
+    { field: "customer", headerName: "Customer", minWidth: 150, flex: 1 },
     {
       field: "status",
       headerName: "Status",
-      minWidth: 130,
+      minWidth: 120,
       flex: 1,
-      headerAlign: "center",
-      align: "center",
       renderCell: (params) => (
         <span
           className={`rounded-full px-3 py-1 text-xs font-semibold
@@ -35,73 +26,53 @@ const OrderTable = () => {
                 : params.value === "Pending"
                 ? "bg-yellow-100 text-yellow-700"
                 : "bg-red-100 text-red-700"
-            }
-          `}
+            }`}
         >
           {params.value}
         </span>
       ),
     },
-    {
-      field: "amount",
-      headerName: "Amount",
-      minWidth: 130,
-      flex: 1,
-      headerAlign: "center",
-      align: "center",
-      valueFormatter: (params) => `₹ ${params.value}`,
-    },
+    { field: "amount", headerName: "Amount", minWidth: 120, flex: 1 },
     {
       field: "date",
       headerName: "Date",
-      minWidth: 160,
+      minWidth: 140,
       flex: 1,
-    },
-  ];
-
-  const rows = [
-    {
-      id: 1,
-      orderId: "ORD-1001",
-      customer: "Jon Snow",
-      status: "Delivered",
-      amount: 2500,
-      date: "2024-01-12",
+      hide: window.innerWidth < 640,
     },
     {
-      id: 2,
-      orderId: "ORD-1002",
-      customer: "Arya Stark",
-      status: "Pending",
-      amount: 1800,
-      date: "2024-01-14",
-    },
-    {
-      id: 3,
-      orderId: "ORD-1003",
-      customer: "Daenerys",
-      status: "Cancelled",
-      amount: 3200,
-      date: "2024-01-15",
+      field: "action",
+      headerName: "Action",
+      minWidth: 140,
+      headerAlign: "center",
+      align: "center",
+      sortable: false,
+      renderCell: (params) => (
+        <div className="w-full h-full flex items-center justify-center">
+          <button
+            onClick={() => onEdit(params.row)}   // 🔑 emit event only
+            className="flex items-center gap-1 bg-blue-500 hover:bg-blue-600 text-white px-3 h-8 rounded-md text-sm"
+          >
+            <FaEdit />
+            Edit
+          </button>
+        </div>
+      ),
     },
   ];
 
   return (
-    <div className="mt-6">
-      <h1 className="mb-4 text-center text-3xl font-semibold text-slate-800">
-        All Orders
-      </h1>
-
-      <div className="h-[420px] w-full bg-white rounded-lg shadow">
+    <div className="mt-6 bg-white rounded-lg shadow overflow-x-auto">
+      <div className="min-w-[900px] h-[420px]">
         <DataGrid
-          rows={rows}
+          rows={orders}
           columns={columns}
-          pageSizeOptions={[5, 10]}
-          initialState={{
-            pagination: {
-              paginationModel: { pageSize: 5, page: 0 },
-            },
-          }}
+          getRowId={(row) => row.id}
+          pagination
+          paginationModel={{ page, pageSize }}
+          onPaginationModelChange={onPaginationChange}
+          rowHeight={48}
+          headerHeight={48}
           disableRowSelectionOnClick
         />
       </div>

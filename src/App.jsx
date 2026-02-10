@@ -17,7 +17,7 @@ import BottomNav from "./components/layout/ButtomNav";
 import { Toaster } from "react-hot-toast";
 
 import Login from "./components/auth/Login";
-import AdminLayout from "./components/admin/AdminLayout";
+import AdminLayout from "./components/admin/adminLayout/AdminLayout";
 import ProtectedRoute from "./routes/ProtectedRoute";
 
 import Dashboard from "./components/admin/dashboard/Dashboard";
@@ -26,6 +26,7 @@ import Seller from "./components/admin/seller/Seller";
 import AdminCategory from "./components/admin/categories/AdminCategory";
 import Orders from "./components/admin/order/Orders";
 import ScrollToTop from "./components/layout/ScrollToTop";
+import SellerLayout from "./components/admin/adminLayout/SellerLayout";
 
 // ✅ SAFE APP TYPE (DEFAULT = telegram)
 const APP_TYPE = import.meta.env.VITE_APP_TYPE || "telegram";
@@ -61,7 +62,7 @@ const AppContent = () => {
             <Route path="/login" element={<Login />} />
 
             <Route
-              path="/"
+              path="/admin"
               element={
                 <ProtectedRoute role="ADMIN">
                   <AdminLayout />
@@ -75,7 +76,20 @@ const AppContent = () => {
               <Route path="categories" element={<AdminCategory />} />
             </Route>
 
-            <Route path="*" element={<Navigate to="/" replace />} />
+            {/* ===== SELLER APP ===== */}
+            <Route
+              path="/seller"
+              element={
+                <ProtectedRoute role="SELLER">
+                  <SellerLayout />
+                </ProtectedRoute>
+              }
+            >
+              {/* <Route index element={<SellerDashboard />} /> */}
+            </Route>
+
+            {/* Redirect unknown admin routes */}
+            <Route path="*" element={<Navigate to="/admin" replace />} />
           </>
         )}
       </Routes>

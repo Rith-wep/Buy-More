@@ -33,15 +33,16 @@ const Login = () => {
     const fakeToken = "FAKE_JWT_TOKEN";
 
     dispatch(
-      loginSuccess({
-        user: {
-          name: user.name,
-          role: user.role,
-          email: user.email,
-        },
-        token: fakeToken,
-      })
-    );
+    loginSuccess({
+      user: {
+        name: user.name,
+        role: user.role,
+        email: user.email,
+      },
+      token: "FAKE_JWT",
+    })
+  );
+
 
     // Redirect based on role
     if (user.role === "ADMIN") {

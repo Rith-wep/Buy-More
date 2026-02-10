@@ -2,6 +2,11 @@ import { configureStore } from "@reduxjs/toolkit";
 import { cartReducer } from "./cartReducer";
 import { ProductReducer } from "./ProductReducer";
 import { authReducer } from "./authReducer";
+import { ordersReducer } from "./ordersReducer";
+import errorReducer from "./errorReducer";
+
+
+
 
 /* ================= CART FROM STORAGE ================= */
 const cartFromStorage = localStorage.getItem("cart")
@@ -33,6 +38,8 @@ export const store = configureStore({
     products: ProductReducer,
     carts: cartReducer,
     auth: authReducer,
+    orders: ordersReducer,
+    errors: errorReducer
   },
   preloadedState,
 });

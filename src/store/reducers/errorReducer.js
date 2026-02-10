@@ -3,7 +3,7 @@ const initialState = {
   errorMessage: null,
 };
 
-export const productStatusReducer = (state = initialState, action) => {
+export const errorReducer = (state = initialState, action) => {
   switch (action.type) {
     case 'FETCH_PRODUCTS_REQUEST':
       return {
@@ -30,4 +30,4 @@ export const productStatusReducer = (state = initialState, action) => {
       return state;
   }
 };
-export default productStatusReducer;
+export default errorReducer;
