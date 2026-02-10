@@ -1,4 +1,12 @@
-import { FaHome, FaBox, FaUsers, FaTags, FaShoppingCart } from "react-icons/fa";
+import {
+  FaHome,
+  FaBox,
+  FaUsers,
+  FaTags,
+  FaShoppingCart,
+  FaWallet,
+  FaUser
+} from "react-icons/fa";
 
 export const adminSidebar = [
   {
@@ -9,7 +17,7 @@ export const adminSidebar = [
   {
     name: "Orders",
     path: "/admin/orders",
-    icon: FaShoppingCart
+    icon: FaShoppingCart,
   },
   {
     name: "Products",
@@ -19,7 +27,7 @@ export const adminSidebar = [
   {
     name: "Sellers",
     path: "/admin/sellers",
-    icon: FaUsers,
+    icon: FaUsers, // ✅ now defined
   },
   {
     name: "Categories",
@@ -31,14 +39,27 @@ export const adminSidebar = [
 export const sellerSidebar = [
   {
     name: "Dashboard",
-    path: "/admin",
+    path: "/seller",
     icon: FaHome,
   },
   {
+    name: "Orders",
+    path: "/seller/orders",
+    icon: FaShoppingCart,
+  },
+  {
     name: "Products",
-    path: "/admin/products",
+    path: "/seller/products",
     icon: FaBox,
   },
-  // later:
-  // { name: "Orders", path: "/admin/orders", icon: FaShoppingCart },
+  {
+    name: "Earnings",
+    path: "/seller/earnings",
+    icon: FaWallet,
+  },
+  {
+    name: "Profile",
+    path: "/seller/profile",
+    icon: FaUser,
+  },
 ];

@@ -27,6 +27,9 @@ import AdminCategory from "./components/admin/categories/AdminCategory";
 import Orders from "./components/admin/order/Orders";
 import ScrollToTop from "./components/layout/ScrollToTop";
 import SellerLayout from "./components/admin/adminLayout/SellerLayout";
+import SellerOrder from "./components/admin/seller/orderSeller/SellerOrder";
+import SellerOrderDetails from "./components/admin/seller/orderSeller/SellerOrderDetails";
+import SellerDashboard from "./components/admin/seller/dashboard/SellerDashboard";
 
 // ✅ SAFE APP TYPE (DEFAULT = telegram)
 const APP_TYPE = import.meta.env.VITE_APP_TYPE || "telegram";
@@ -86,6 +89,12 @@ const AppContent = () => {
               }
             >
               {/* <Route index element={<SellerDashboard />} /> */}
+              <Route index element={<SellerDashboard />} />
+              <Route path="orders" element={<SellerOrder/>}/>
+              <Route
+                  path="/seller/orders/:id"
+                  element={<SellerOrderDetails />}
+                />
             </Route>
 
             {/* Redirect unknown admin routes */}

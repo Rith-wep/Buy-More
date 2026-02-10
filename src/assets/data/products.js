@@ -8,7 +8,7 @@ const products = [
       price: 2,
       discount: 0.25,
       specialPrice: 1.75,
-      quantity: 10,
+      quantity: 2,
       sold : 80
     },
     {

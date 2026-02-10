@@ -4,6 +4,7 @@ import { ProductReducer } from "./ProductReducer";
 import { authReducer } from "./authReducer";
 import { ordersReducer } from "./ordersReducer";
 import errorReducer from "./errorReducer";
+import categoryReducer from "./categoryReducer";
 
 
 
@@ -39,7 +40,8 @@ export const store = configureStore({
     carts: cartReducer,
     auth: authReducer,
     orders: ordersReducer,
-    errors: errorReducer
+    errors: errorReducer,
+    category: categoryReducer
   },
   preloadedState,
 });

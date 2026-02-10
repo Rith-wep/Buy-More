@@ -41,7 +41,6 @@ const UpdateForm = ({ order, onClose }) => {
 
   return (
     <form className="space-y-6">
-      {/* Status Select */}
       <FormControl fullWidth error={!!error}>
         <Select
           value={orderStatus}

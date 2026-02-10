@@ -3,23 +3,26 @@ const initialState = {
   errorMessage: null,
 };
 
-export const errorReducer = (state = initialState, action) => {
+const errorReducer = (state = initialState, action) => {
   switch (action.type) {
-    case 'FETCH_PRODUCTS_REQUEST':
+    case "FETCH_PRODUCTS_REQUEST":
+    case "FETCH_CATEGORIES_REQUEST":
       return {
         ...state,
         isLoading: true,
         errorMessage: null,
       };
 
-    case 'FETCH_PRODUCTS_SUCCESS':
+    case "FETCH_PRODUCTS_SUCCESS":
+    case "FETCH_CATEGORIES_SUCCESS":
       return {
         ...state,
         isLoading: false,
         errorMessage: null,
       };
 
-    case 'FETCH_PRODUCTS_FAILURE':
+    case "FETCH_PRODUCTS_FAILURE":
+    case "FETCH_CATEGORIES_FAILURE":
       return {
         ...state,
         isLoading: false,
@@ -30,4 +33,5 @@ export const errorReducer = (state = initialState, action) => {
       return state;
   }
 };
+
 export default errorReducer;

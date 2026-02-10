@@ -9,7 +9,9 @@ const SideBar = ({ onClose }) => {
   const menu =
     user?.role === "ADMIN"
       ? adminSidebar
-      : sellerSidebar;
+      : user?.role === "SELLER"
+      ? sellerSidebar
+      : [];
 
   return (
     <aside className="h-full bg-[#020617] text-slate-200">
@@ -21,7 +23,10 @@ const SideBar = ({ onClose }) => {
             <NavLink
               key={item.name}
               to={item.path}
-              end={item.path === "/admin"}  
+              end={
+                item.path === "/admin" ||
+                item.path === "/seller"
+              }
               onClick={onClose}
               className={({ isActive }) =>
                 `
@@ -36,7 +41,7 @@ const SideBar = ({ onClose }) => {
               }
             >
               <Icon className="text-lg" />
-              {item.name}
+            {item.name}
             </NavLink>
           );
         })}
