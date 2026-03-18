@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import Product from "../components/product/Product";
-import Header from "../components/layout/Header";
 import Filter from "../components/product/Filter";
 
 const Home = () => {
@@ -8,7 +7,7 @@ const Home = () => {
   const [searchText, setSearchText] = useState("");
 
   return (
-    <div className="max-w-md mx-auto bg-[var(--color-bg)]">
+    <div className="mx-auto max-w-md bg-[var(--color-bg)]">
 
       {/* Filter + Search */}
       <Filter

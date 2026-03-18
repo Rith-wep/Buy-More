@@ -5,6 +5,8 @@ import { authReducer } from "./authReducer";
 import { ordersReducer } from "./ordersReducer";
 import errorReducer from "./errorReducer";
 import categoryReducer from "./categoryReducer";
+import wishlistReducer from "./wishlistSlice";
+import checkoutReducer from "./checkoutReducer";
 
 
 
@@ -19,6 +21,16 @@ const authFromStorage = localStorage.getItem("auth")
   ? JSON.parse(localStorage.getItem("auth"))
   : null;
 
+/* ================= WISHLIST FROM STORAGE ================= */
+const wishlistFromStorage = localStorage.getItem("wishlist")
+  ? JSON.parse(localStorage.getItem("wishlist"))
+  : [];
+
+/* ================= CHECKOUT FROM STORAGE ================= */
+const checkoutFromStorage = localStorage.getItem("checkout")
+  ? JSON.parse(localStorage.getItem("checkout"))
+  : null;
+
 /* ================= PRELOADED STATE ================= */
 const preloadedState = {
   carts: {
@@ -31,6 +43,13 @@ const preloadedState = {
     token: authFromStorage?.token || null,
     isAuthenticated: !!authFromStorage,
   },
+  wishlist: {
+    items: wishlistFromStorage,
+  },
+  checkout: {
+    addressBook: checkoutFromStorage?.addressBook || [],
+    selectedAddressId: checkoutFromStorage?.selectedAddressId || null,
+  },
 };
 
 /* ================= STORE ================= */
@@ -41,16 +60,26 @@ export const store = configureStore({
     auth: authReducer,
     orders: ordersReducer,
     errors: errorReducer,
-    category: categoryReducer
+    category: categoryReducer,
+    wishlist: wishlistReducer,
+    checkout: checkoutReducer,
   },
   preloadedState,
 });
 
-/* ================= PERSIST CART + AUTH ================= */
+/* ================= PERSIST CART + AUTH + WISHLIST + CHECKOUT ================= */
 store.subscribe(() => {
   const state = store.getState();
 
   localStorage.setItem("cart", JSON.stringify(state.carts.cart));
+  localStorage.setItem("wishlist", JSON.stringify(state.wishlist.items));
+  localStorage.setItem(
+    "checkout",
+    JSON.stringify({
+      addressBook: state.checkout.addressBook,
+      selectedAddressId: state.checkout.selectedAddressId,
+    })
+  );
 
   localStorage.setItem(
     "auth",

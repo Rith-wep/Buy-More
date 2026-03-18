@@ -1,17 +1,14 @@
 import React from "react";
-import { MdShoppingCart } from "react-icons/md";
+import { ArrowRight, ShoppingCart, Store, Trash2 } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
-import { FaTrash } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import Header from "../components/layout/Header";
 
 const MAX_QTY = 10;
 
 const Cart = () => {
   const dispatch = useDispatch();
   const cart = useSelector((state) => state.carts.cart);
-
   const navigate = useNavigate();
 
   const removeItem = (id) => {
@@ -23,6 +20,7 @@ const Cart = () => {
       toast.error("Maximum 10 items allowed");
       return;
     }
+
     dispatch({ type: "INCREASE_QTY", payload: item.productId });
   };
 
@@ -32,36 +30,56 @@ const Cart = () => {
 
   const totalAmount = cart.reduce((acc, item) => {
     const price =
-        item.specialPrice &&
-        item.specialPrice < item.price
-          ? item.specialPrice
-          : item.price;
+      item.specialPrice && item.specialPrice < item.price
+        ? item.specialPrice
+        : item.price;
+
     return acc + price * item.quantity;
   }, 0);
 
   return (
-    <div className="min-h-screen bg-[var(--color-bg)] pt-4 pb-48">
-
-      {/* EMPTY CART */}
+    <div className="min-h-screen bg-[var(--color-bg)] pt-4 pb-56">
       {cart.length === 0 ? (
-        <div className="h-[70vh] flex flex-col items-center justify-center text-center px-6">
-          <MdShoppingCart size={56} className="text-gray-300 mb-4" />
-          <h2 className="text-lg font-semibold text-gray-700">
-            Your cart is empty
+        <div className="relative flex min-h-[60vh] flex-col items-center justify-center overflow-hidden px-6 text-center">
+          <div className="absolute left-8 top-20 h-24 w-24 rounded-full bg-slate-200/30 blur-2xl" />
+          <div className="absolute bottom-20 right-8 h-28 w-28 rounded-full bg-green-100/40 blur-2xl" />
+
+          <div className="relative mb-6">
+            <div className="absolute inset-0 rounded-full bg-green-100/60 blur-2xl" />
+            <div className="relative flex h-40 w-40 animate-[float_4s_ease-in-out_infinite] items-center justify-center rounded-full bg-white shadow-xl shadow-green-100/70">
+              <div className="absolute -right-2 top-6 h-8 w-8 rounded-full bg-[#2DB14B]/10" />
+              <div className="absolute bottom-8 left-3 h-5 w-5 rounded-full bg-slate-100" />
+              <div className="flex h-28 w-28 items-center justify-center rounded-[2rem] bg-gradient-to-br from-[#2DB14B] to-[#23903b] shadow-lg shadow-green-200/80">
+                <ShoppingCart size={56} className="text-white" strokeWidth={2.2} />
+              </div>
+            </div>
+          </div>
+
+          <h2 className="font-khmer text-xl font-black text-slate-800">
+            កន្ត្រកទំនិញរបស់អ្នកនៅទទេ
           </h2>
-          <p className="text-sm text-gray-500 mt-2">
-            Add products to continue shopping
+
+          <p className="mx-auto mt-3 max-w-[250px] font-khmer text-sm text-gray-400">
+            មើលទៅដូចជាអ្នកមិនទាន់បានបន្ថែមទំនិញអ្វីនៅឡើយទេ។
           </p>
+
+          <button
+            onClick={() => navigate("/")}
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#2DB14B] px-10 py-4 font-khmer font-bold text-white shadow-xl shadow-green-100 transition-transform active:scale-[0.98]"
+          >
+            <Store size={18} />
+            ទៅកាន់ការទិញទំនិញ
+            <ArrowRight size={18} />
+          </button>
         </div>
       ) : (
         <>
           <div className="px-4">
-            <div className="flex items-center gap-2 mb-6 text-gray-600 ">
-              <MdShoppingCart size={26} />
+            <div className="mb-6 flex items-center gap-2 text-gray-600">
+              <ShoppingCart size={24} />
               <h1 className="text-xl font-bold">Your Cart</h1>
             </div>
 
-            {/* Cart Items */}
             <div className="space-y-4">
               {cart.map((item) => {
                 const price = item.specialPrice ?? item.price;
@@ -71,41 +89,39 @@ const Cart = () => {
                 return (
                   <div
                     key={item.productId}
-                    className="bg-white rounded-xl shadow-sm p-3 flex gap-3"
+                    className="flex gap-3 rounded-xl bg-white p-3 shadow-sm"
                   >
-                    <div className="flex flex-col items-center w-20">
+                    <div className="flex w-20 flex-col items-center">
                       <img
                         src={item.image}
                         alt={item.productName}
-                        className="w-20 h-20 rounded-lg object-cover shadow-sm"
+                        className="h-20 w-20 rounded-lg object-cover shadow-sm"
                       />
 
                       <button
                         onClick={() => removeItem(item.productId)}
-                        className="mt-2 text-xs text-red-500 hover:text-red-600 transition flex items-center gap-1 border border-red-700 px-2 py-1 rounded-md font-bold"
+                        className="mt-2 flex items-center gap-1 rounded-md border border-red-700 px-2 py-1 text-xs font-bold text-red-500 transition hover:text-red-600"
                       >
-                        <FaTrash />
+                        <Trash2 size={14} />
                         Remove
                       </button>
                     </div>
 
                     <div className="flex-1">
-                      <h3 className="text-sm font-semibold text-gray-800 line-clamp-2">
+                      <h3 className="line-clamp-2 text-sm font-semibold text-gray-800">
                         {item.productName}
                       </h3>
 
-                      <p className="text-xs text-gray-500 mt-1">
-                        ${price} each
-                      </p>
+                      <p className="mt-1 text-xs text-gray-500">${price} each</p>
 
-                      <div className="flex items-center justify-between mt-3">
-                        <div className="flex items-center bg-gray-100 rounded-lg">
+                      <div className="mt-3 flex items-center justify-between">
+                        <div className="flex items-center rounded-lg bg-gray-100">
                           <button
                             onClick={() => decreaseQty(item.productId)}
                             disabled={item.quantity <= 1}
                             className="px-3 py-1 text-lg disabled:opacity-40"
                           >
-                            −
+                            -
                           </button>
 
                           <span className="px-3 text-sm font-semibold">
@@ -116,9 +132,7 @@ const Cart = () => {
                             onClick={() => increaseQty(item)}
                             disabled={isMax}
                             className={`px-3 py-1 text-lg ${
-                              isMax
-                                ? "opacity-40 cursor-not-allowed"
-                                : ""
+                              isMax ? "cursor-not-allowed opacity-40" : ""
                             }`}
                           >
                             +
@@ -136,10 +150,9 @@ const Cart = () => {
             </div>
           </div>
 
-          {/* CHECKOUT */}
-          <div className="fixed bottom-16 left-3 right-3 z-50">
-            <div className="bg-white rounded-2xl shadow-xl p-4">
-              <div className="flex items-center justify-between mb-3">
+          <div className="fixed bottom-[4.75rem] left-3 right-3 z-40 mx-auto max-w-md pb-safe">
+            <div className="rounded-2xl bg-white p-4 shadow-xl">
+              <div className="mb-3 flex items-center justify-between">
                 <span className="text-md font-bold text-gray-600">Total</span>
                 <span className="text-lg font-semibold text-gray-600">
                   ${totalAmount.toFixed(2)}
@@ -148,7 +161,7 @@ const Cart = () => {
 
               <button
                 onClick={() => navigate("/payment")}
-                className="w-full bg-[var(--color-primary)] text-white py-3 rounded-xl font-semibold"
+                className="w-full rounded-2xl bg-[#2DB14B] py-4 font-semibold text-white"
               >
                 Checkout
               </button>

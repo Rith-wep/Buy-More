@@ -12,8 +12,8 @@ const BottomNav = () => {
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   return (
-    <div className="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 w-full max-w-md">
-      <div className="flex justify-around items-center h-16 bg-[var(--color-bar)] rounded-t-xl">
+    <div className="fixed bottom-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md">
+      <div className="mx-auto grid h-16 max-w-md grid-cols-4 items-center border-t border-gray-100 px-2 pb-safe">
         <NavButton
           icon={Home}
           label="Home"

@@ -4,7 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        khmer: ["Noto Sans Khmer", "system-ui"],
+        sans: ["Kantumruy Pro", "Noto Sans Khmer", "system-ui", "sans-serif"],
+        khmer: ["Kantumruy Pro", "Noto Sans Khmer", "system-ui"],
       },
     },
   },

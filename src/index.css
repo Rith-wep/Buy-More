@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@100..700&family=Noto+Sans+Khmer:wght@100..900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,23 +9,23 @@
 }
 :root {
   /* Backgrounds */
-  --color-bg: #effdee;         /* very light green background */
+  --color-bg: #f9fbf9;         /* very light green background */
   --color-card: #ffffff;        /* cards */
-  --color-bar: #32cd32;
+  --color-bar: #2db14b;
 
   /* Primary green (main brand color) */
-  --color-primary: #2e7d32;     /* deep green */
-  --color-primary-light: #e6f4ea;
+  --color-primary: #2db14b;
+  --color-primary-light: #e8f7eb;
 
   /* Accent / highlight */
-  --color-accent: #66bb6a;      /* soft green */
+  --color-accent: #78cf89;
 
   /* Text */
-  --color-text-primary: #1b4332;
+  --color-text-primary: #14361d;
   --color-text-muted: #6b7280;
 
   /* Borders */
-  --color-border: #cde9d6;
+  --color-border: #d9ebde;
 }
 /* Hide scrollbar but keep scrolling */
 .hide-scrollbar::-webkit-scrollbar {
@@ -37,5 +37,20 @@
   scrollbar-width: none;     /* Firefox */
 }
 body {
-  font-family: "Noto Sans Khmer", system-ui, sans-serif;
+  @apply bg-[var(--color-bg)] font-sans text-[var(--color-text-primary)];
+  font-family: "Kantumruy Pro", "Noto Sans Khmer", system-ui, sans-serif;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }

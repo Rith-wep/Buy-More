@@ -1,16 +1,170 @@
-# React + Vite
+# Buy More E-Mart
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Buy More E-Mart is a React + Vite frontend project with two app modes:
 
-Currently, two official plugins are available:
+- Shopper app: mobile-first customer flow, planned for Telegram WebApp integration later
+- Admin app: browser-based dashboard, intended to be responsive across mobile, tablet, and desktop
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Current App Modes
 
-## React Compiler
+App mode is controlled by `VITE_APP_TYPE` in `.env`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `telegram`: loads the shopper/customer flow
+- `admin`: loads the admin and seller dashboard flow
 
-## Expanding the ESLint configuration
+Current `.env` value:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```env
+VITE_APP_TYPE=admin
+```
+
+## What Has Been Done
+
+### Core setup
+
+- Set up the project with Vite and React
+- Added Tailwind CSS for styling
+- Added Redux store for app state management
+- Added React Router for route-based app separation
+- Added React Hot Toast for notifications
+- Added MUI and Data Grid for admin tables and UI sections
+
+### Shopper app
+
+- Created a mobile-first shopper flow
+- Added home page with product listing
+- Added category page
+- Added cart page with quantity controls and item removal
+- Added checkout flow with:
+  - address step
+  - order summary step
+  - payment step
+  - invoice screen
+- Added bottom navigation for shopper flow
+- Added reusable product and filter components
+- Added local cart persistence with `localStorage`
+- Added Telegram helper utility to read Telegram user id later when integrated
+
+### Admin app
+
+- Added admin login screen
+- Added protected route handling
+- Added role-based navigation for:
+  - admin
+  - seller
+- Added admin layout and seller layout
+- Added admin dashboard overview cards
+- Added admin sections for:
+  - orders
+  - products
+  - sellers
+  - categories
+- Added seller dashboard
+- Added seller orders list
+- Added seller order details page
+- Added product table UI for admin management
+
+### State management
+
+- Configured store slices/reducers for:
+  - products
+  - carts
+  - auth
+  - orders
+  - category
+  - error handling
+- Added cart state persistence
+- Added auth state persistence
+
+### Mock/demo implementation
+
+- Added mock login users for admin and seller
+- Added static/mock product data
+- Added mock order-related utilities
+- Added local/demo behavior for product, order, and dashboard sections
+
+## Current Routes
+
+### Shopper routes
+
+- `/`
+- `/category`
+- `/cart`
+- `/payment`
+- `/login`
+
+### Admin routes
+
+- `/login`
+- `/admin`
+- `/admin/orders`
+- `/admin/products`
+- `/admin/sellers`
+- `/admin/categories`
+
+### Seller routes
+
+- `/seller`
+- `/seller/orders`
+- `/seller/orders/:id`
+
+## Tech Stack
+
+- React 19
+- Vite
+- Tailwind CSS
+- Redux Toolkit store setup
+- React Router
+- React Hook Form
+- MUI
+- MUI Data Grid
+- React Icons
+- Lucide React
+- React Hot Toast
+
+## Current Status
+
+- Shopper side is being built as mobile-first
+- Admin side is being built for browser use with responsive layouts
+- Telegram integration is planned but not connected yet
+- Authentication is currently mock/demo only
+- Most data is currently static/local and not connected to a backend API yet
+
+## Demo Login
+
+- Admin: `admin@emart.com` / `admin123`
+- Seller: `seller@emart.com` / `seller123`
+
+## Run Locally
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start development server:
+
+```bash
+npm run dev
+```
+
+Build project:
+
+```bash
+npm run build
+```
+
+Lint project:
+
+```bash
+npm run lint
+```
+
+## Next Planned Work
+
+- Connect shopper flow with Telegram WebApp
+- Improve responsive behavior for admin across 3 screen sizes
+- Replace mock auth with real authentication
+- Replace static data with backend APIs
+- Clean up current lint issues and incomplete admin actions

@@ -10,6 +10,7 @@ import {
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
 import Category from "./pages/Category";
+import Favorites from "./pages/Favorites";
 import Payment from "./components/checkout/Payment";
 
 import Header from "./components/layout/Header";
@@ -50,6 +51,7 @@ const AppContent = () => {
           <>
             <Route path="/" element={<Home />} />
             <Route path="/category" element={<Category />} />
+            <Route path="/favorites" element={<Favorites />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/payment" element={<Payment />} />
             <Route path="/login" element={<Login />} />
