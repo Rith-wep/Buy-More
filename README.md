@@ -1,170 +1,168 @@
-# Buy More E-Mart
+<div align="center">
 
-Buy More E-Mart is a React + Vite frontend project with two app modes:
+#  Buy More E-Mart
 
-- Shopper app: mobile-first customer flow, planned for Telegram WebApp integration later
-- Admin app: browser-based dashboard, intended to be responsive across mobile, tablet, and desktop
+**A dual-mode e-commerce platform built with React + Vite**  
+Mobile-first Shopper App · Browser-based Admin & Seller Dashboard
 
-## Current App Modes
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Redux](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white)
+![MUI](https://img.shields.io/badge/MUI-007FFF?style=for-the-badge&logo=mui&logoColor=white)
 
-App mode is controlled by `VITE_APP_TYPE` in `.env`.
+</div>
 
-- `telegram`: loads the shopper/customer flow
-- `admin`: loads the admin and seller dashboard flow
+---
 
-Current `.env` value:
+##  Overview
+
+Buy More E-Mart is a **React + Vite** frontend project with two independently switchable app modes, controlled by a single environment variable:
+
+| Mode | Description |
+|------|-------------|
+| `telegram` | Mobile-first shopper/customer flow — planned for Telegram WebApp integration |
+| `admin` | Browser-based admin & seller dashboard — responsive across mobile, tablet, and desktop |
 
 ```env
-VITE_APP_TYPE=admin
+# .env
+VITE_APP_TYPE=admin   # or: telegram
 ```
 
-## What Has Been Done
+---
 
-### Core setup
+##  Features
 
-- Set up the project with Vite and React
-- Added Tailwind CSS for styling
-- Added Redux store for app state management
-- Added React Router for route-based app separation
-- Added React Hot Toast for notifications
-- Added MUI and Data Grid for admin tables and UI sections
+###  Admin App
+- Secure login with role-based routing (Admin / Seller)
+- Dashboard overview with summary cards
+- Manage **Orders**, **Products**, **Sellers**, and **Categories**
+- MUI Data Grid tables for clean data management
+- Protected routes with auth persistence
 
-### Shopper app
+###  Seller App
+- Dedicated seller dashboard
+- Seller order list and detailed order view
+- Role-separated navigation and layout
 
-- Created a mobile-first shopper flow
-- Added home page with product listing
-- Added category page
-- Added cart page with quantity controls and item removal
-- Added checkout flow with:
-  - address step
-  - order summary step
-  - payment step
-  - invoice screen
-- Added bottom navigation for shopper flow
-- Added reusable product and filter components
-- Added local cart persistence with `localStorage`
-- Added Telegram helper utility to read Telegram user id later when integrated
+###  Shopper App
+- Mobile-first customer flow
+- Product listing with category filtering
+- Cart with quantity controls and item removal
+- Full checkout flow:
+  -  Address →  Order Summary →  Payment →  Invoice
+- Bottom navigation bar
+- Local cart persistence via `localStorage`
+- Telegram user ID utility (ready for WebApp integration)
 
-### Admin app
+---
 
-- Added admin login screen
-- Added protected route handling
-- Added role-based navigation for:
-  - admin
-  - seller
-- Added admin layout and seller layout
-- Added admin dashboard overview cards
-- Added admin sections for:
-  - orders
-  - products
-  - sellers
-  - categories
-- Added seller dashboard
-- Added seller orders list
-- Added seller order details page
-- Added product table UI for admin management
+##  Routes
 
-### State management
+<details>
+<summary><strong>Shopper Routes</strong></summary>
 
-- Configured store slices/reducers for:
-  - products
-  - carts
-  - auth
-  - orders
-  - category
-  - error handling
-- Added cart state persistence
-- Added auth state persistence
+| Path | Page |
+|------|------|
+| `/` | Home / Product Listing |
+| `/category` | Category Browser |
+| `/cart` | Shopping Cart |
+| `/payment` | Checkout & Payment |
+| `/login` | Shopper Login |
 
-### Mock/demo implementation
+</details>
 
-- Added mock login users for admin and seller
-- Added static/mock product data
-- Added mock order-related utilities
-- Added local/demo behavior for product, order, and dashboard sections
+<details>
+<summary><strong>Admin Routes</strong></summary>
 
-## Current Routes
+| Path | Page |
+|------|------|
+| `/login` | Admin Login |
+| `/admin` | Dashboard Overview |
+| `/admin/orders` | Order Management |
+| `/admin/products` | Product Management |
+| `/admin/sellers` | Seller Management |
+| `/admin/categories` | Category Management |
 
-### Shopper routes
+</details>
 
-- `/`
-- `/category`
-- `/cart`
-- `/payment`
-- `/login`
+<details>
+<summary><strong>Seller Routes</strong></summary>
 
-### Admin routes
+| Path | Page |
+|------|------|
+| `/seller` | Seller Dashboard |
+| `/seller/orders` | Order List |
+| `/seller/orders/:id` | Order Detail |
 
-- `/login`
-- `/admin`
-- `/admin/orders`
-- `/admin/products`
-- `/admin/sellers`
-- `/admin/categories`
+</details>
 
-### Seller routes
+---
 
-- `/seller`
-- `/seller/orders`
-- `/seller/orders/:id`
+## 🛠 Tech Stack
 
-## Tech Stack
+| Category | Tools |
+|----------|-------|
+| **Frontend** | React 19, Vite, Tailwind CSS |
+| **State Management** | Redux Toolkit (products, cart, auth, orders, category, errors) |
+| **Routing** | React Router |
+| **UI Components** | MUI, MUI Data Grid, React Icons, Lucide React |
+| **Forms** | React Hook Form |
+| **Notifications** | React Hot Toast |
 
-- React 19
-- Vite
-- Tailwind CSS
-- Redux Toolkit store setup
-- React Router
-- React Hook Form
-- MUI
-- MUI Data Grid
-- React Icons
-- Lucide React
-- React Hot Toast
+---
 
-## Current Status
-
-- Shopper side is being built as mobile-first
-- Admin side is being built for browser use with responsive layouts
-- Telegram integration is planned but not connected yet
-- Authentication is currently mock/demo only
-- Most data is currently static/local and not connected to a backend API yet
-
-## Demo Login
-
-- Admin: `admin@emart.com` / `admin123`
-- Seller: `seller@emart.com` / `seller123`
-
-## Run Locally
-
-Install dependencies:
+##  Getting Started
 
 ```bash
+# Install dependencies
 npm install
-```
 
-Start development server:
-
-```bash
+# Start development server
 npm run dev
-```
 
-Build project:
-
-```bash
+# Build for production
 npm run build
-```
 
-Lint project:
-
-```bash
+# Lint
 npm run lint
 ```
 
-## Next Planned Work
+### Demo Credentials
 
-- Connect shopper flow with Telegram WebApp
-- Improve responsive behavior for admin across 3 screen sizes
-- Replace mock auth with real authentication
-- Replace static data with backend APIs
-- Clean up current lint issues and incomplete admin actions
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | `admin@emart.com` | `admin123` |
+| Seller | `seller@emart.com` | `seller123` |
+
+>  Auth is currently mock/demo only. Backend integration is planned.
+
+---
+
+##  Roadmap
+
+- [ ] Connect shopper flow with Telegram WebApp
+- [ ] Improve responsive layout across all 3 screen sizes (mobile / tablet / desktop)
+- [ ] Replace mock auth with real JWT authentication
+- [ ] Replace static data with live backend APIs
+- [ ] Clean up lint issues and finalize incomplete admin actions
+
+---
+
+##  State Management
+
+Redux store slices configured for:
+- `products` — product listing and filters
+- `carts` — cart state with localStorage persistence
+- `auth` — auth state with localStorage persistence
+- `orders` — order management
+- `category` — category data
+- `error` — global error handling
+
+---
+
+<div align="center">
+
+Built by [Hong Sovannarith](https://github.com/Rith-wep)
+
+</div>
